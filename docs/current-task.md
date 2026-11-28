@@ -1,5 +1,12 @@
 # 현재 작업
 
+## ASK-27 구조적 품질 보장 환경 구축
+
+- [ASK-27](https://marcel615.atlassian.net/browse/ASK-27) 범위와 착수는 사용자 직접 승인을 확인했다. 완료 조건은 Jira에 기록한다.
+- 기준은 `develop`의 `27923d59af85b8f5f8f2d43c23033970792139dc`와 동일 SHA의 [요구사항·API·인증·ERD·UI 명세](https://github.com/marcel615/askteacher/tree/27923d59af85b8f5f8f2d43c23033970792139dc/specs)다. 제품 동작, 공식 계약과 스키마는 유지한다.
+- Backend에 ArchUnit 계층 검사와 Checkstyle 가져오기·동등성 검사를 적용한다. 댓글 DTO 프로젝션과 기존 도메인 연계는 유지한다. Frontend는 기존 ESLint에서 데이터 코드의 역방향 의존과 UI의 전송 우회를 검사한다.
+- 공통 변경은 GitHub CI의 Backend `check bootJar`와 로컬 검증 안내다. 기존 Redis/H2 테스트, JaCoCo, ESLint·TypeScript·테스트·빌드와 대표 위반 사례로 확인한다.
+
 초기 이관 시점의 Backend와 Frontend 기록입니다. 다음 작업부터 이 파일은 해당 Jira 키의 현재 기록으로 갱신합니다.
 
 ## Backend 이관 기록

@@ -17,10 +17,15 @@ Spring Boot API, React 웹 앱, 공식 명세를 한 저장소에서 관리합�
 
 ## 빌드와 테스트
 
-- Backend는 격리 Redis 7을 `127.0.0.1:16379`에 연결하고 `backend/`에서 `./gradlew test bootJar`를 실행합니다. Windows에서는 `.\gradlew.bat test bootJar`를 사용합니다. 별도 포트는 `TEST_REDIS_PORT`로 지정합니다.
+- Backend는 격리 Redis 7을 `127.0.0.1:16379`에 연결하고 `backend/`에서 `./gradlew check bootJar`를 실행합니다. Windows에서는 `.\gradlew.bat check bootJar`를 사용합니다. 별도 포트는 `TEST_REDIS_PORT`로 지정합니다.
 - Frontend는 `frontend/`에서 `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`를 실행합니다.
 - HTTP 연동 테스트는 별도 테스트 DB, Redis 및 임시 업로드 경로를 사용하는 백엔드를 띄운 뒤 `ASK14_BACKEND_URL=http://127.0.0.1:18080/api`로 `npm test`를 실행합니다. Redis 장애 검증에는 `ASK14_REDIS_CONTAINER=askteacher-ask14-link-redis`와 전용 Redis 포트 16379가 필요합니다.
 - [CI](.github/workflows/ci.yml)는 `main`, `develop`의 PR과 push에서 Spring JAR, JaCoCo XML, React `dist`를 빌드·저장합니다. `CODECOV_TOKEN`을 등록하면 JaCoCo XML을 Codecov에도 올립니다.
+
+## 구조적 품질 검사
+
+- Backend의 `check`는 기존 테스트와 ArchUnit, 프로덕션 Java Checkstyle을 실행합니다. 컨트롤러는 저장소·엔티티에 직접 의존할 수 없고 서비스·저장소는 컨트롤러에 의존할 수 없습니다. 엔티티는 서비스·저장소·웹·DTO 계층과 분리합니다. Checkstyle은 와일드카드 import와 `equals` 구현의 `hashCode` 누락을 검사합니다.
+- Frontend의 `npm run lint`는 경고도 실패로 처리합니다. ESLint는 API·세션·공유 타입/유틸에서 UI로 향하는 정적 import·재내보내기를 제한합니다. 페이지·컴포넌트·라우트와 인증 UI에서는 raw Axios 클라이언트, 브라우저의 fetch·XMLHttpRequest 대신 기능별 API 또는 세션 API를 사용합니다. Axios 오류 판별과 타입 참조는 허용됩니다. 모듈 경로 검사는 정적 import·재내보내기에 적용합니다.
 
 ## 작업 기록
 

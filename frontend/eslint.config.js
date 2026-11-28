@@ -28,4 +28,45 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    name: 'askteacher/data-and-session-boundary',
+    files: ['src/{api,types,utils}/**/*.{ts,tsx}', 'src/auth/{session,authSession}.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          regex: '(?:^|/)(?:component|routes)(?:/|$)|(?:^|/)(?:[^/]+Page|App|main|AuthBoundary)(?:\\.[jt]sx?)?$',
+          message: 'API, session and shared data modules must stay independent of the UI.',
+        }],
+      }],
+    },
+  },
+  {
+    name: 'askteacher/ui-transport-boundary',
+    files: [
+      'src/{*Page,App,main}.{ts,tsx}',
+      'src/{component,routes}/**/*.{ts,tsx}',
+      'src/auth/AuthBoundary.tsx',
+    ],
+    rules: {
+      'no-restricted-globals': ['error', {
+        checkGlobalObject: true,
+        globals: [
+          { name: 'fetch', message: 'Use a feature API or the session API for HTTP requests.' },
+          { name: 'XMLHttpRequest', message: 'Use a feature API or the session API for HTTP requests.' },
+        ],
+      }],
+      'no-restricted-imports': ['error', {
+        paths: [{
+          name: 'axios',
+          allowImportNames: ['isAxiosError'],
+          allowTypeImports: true,
+          message: 'Use a feature API or the session API for HTTP requests.',
+        }],
+        patterns: [{
+          regex: '(?:^|/)api/(?:\\./)*api(?:\\.[jt]sx?)?$',
+          message: 'Use a feature API or the session API instead of the raw HTTP client.',
+        }],
+      }],
+    },
+  },
 ])
