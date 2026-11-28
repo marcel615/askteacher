@@ -1,5 +1,11 @@
 # 현재 작업 로그
 
+## ASK-27 구조적 품질 보장 환경 구축
+
+- 사용자가 범위·착수와 Jira 등록을 승인했다. [ASK-27](https://marcel615.atlassian.net/browse/ASK-27)을 생성하고 진행 중으로 전환했다.
+- `feature/ASK-27-structural-quality-guards`에서 Backend·Frontend·CI 검사를 구현했다. 기준과 범위는 [현재 작업](current-task.md#ask-27-구조적-품질-보장-환경-구축)을 참조한다.
+- Backend `check bootJar`가 통과했다. JUnit 199건(ArchUnit 3건 포함), 실패·건너뜀 0건, JaCoCo 라인 912/943을 확인했다. Frontend lint·타입 검사·빌드와 테스트 26건이 통과했다. 별도 서버가 필요한 선택 HTTP 연동 테스트 1건은 미실행이다. 임시 사례의 컨트롤러→저장소, 와일드카드 import, equals/hashCode 불일치와 ESLint 대표 위반 7건은 지정 규칙에서 실패했다. 허용한 ESLint 사례 3건과 임시 파일 정리 후 정상 검사도 확인했다.
+
 초기 이관 시점의 Backend와 Frontend 기록입니다. 다음 작업부터 이 파일은 해당 Jira 키의 현재 기록으로 갱신합니다.
 
 ## Backend 이관 기록

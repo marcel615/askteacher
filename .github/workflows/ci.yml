@@ -34,8 +34,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
-      - name: Test and build Spring Boot
-        run: ./gradlew test bootJar
+      - name: Check and build Spring Boot
+        run: ./gradlew check bootJar
       - name: Verify JaCoCo report
         run: test -s build/reports/jacoco/test/jacocoTestReport.xml
       - name: Store JAR and coverage report
