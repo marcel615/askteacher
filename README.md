@@ -19,8 +19,24 @@ Spring Boot API, React 웹 앱, 공식 명세를 한 저장소에서 관리합�
 
 - Backend는 격리 Redis 7을 `127.0.0.1:16379`에 연결하고 `backend/`에서 `./gradlew check bootJar`를 실행합니다. Windows에서는 `.\gradlew.bat check bootJar`를 사용합니다. 별도 포트는 `TEST_REDIS_PORT`로 지정합니다.
 - Frontend는 `frontend/`에서 `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`를 실행합니다.
-- HTTP 연동 테스트는 별도 테스트 DB, Redis 및 임시 업로드 경로를 사용하는 백엔드를 띄운 뒤 `ASK14_BACKEND_URL=http://127.0.0.1:18080/api`로 `npm test`를 실행합니다. Redis 장애 검증에는 `ASK14_REDIS_CONTAINER=askteacher-ask14-link-redis`와 전용 Redis 포트 16379가 필요합니다.
+- HTTP 연동 테스트는 별도 테스트 DB, Redis 및 임시 업로드 경로를 사용하는 백엔드를 띄운 뒤 `ASK14_BACKEND_URL=http://127.0.0.1:18080/api`로 `npm test`를 실행합니다. Redis 장애 검증에는 `ASK14_REDIS_CONTAINER=askteacher-ask14-link-redis`, 전용 Redis 포트 16379, 백엔드의 `spring.data.redis.timeout`과 `spring.data.redis.connect-timeout` 500ms 설정이 필요합니다.
 - [CI](.github/workflows/ci.yml)는 `main`, `develop`의 PR과 push에서 Spring JAR, JaCoCo XML, React `dist`를 빌드·저장합니다. `CODECOV_TOKEN`을 등록하면 JaCoCo XML을 Codecov에도 올립니다.
+
+## 격리된 실행 검증
+
+Java 17(`JAVA_HOME` 또는 PATH), Node 26 및 로컬 Docker가 필요합니다. `frontend/`에서 실행합니다.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run verify:runtime
+```
+
+현재 Spring Boot JAR를 빌드하고 PostgreSQL 17·Redis 7, Spring Boot, Vite, Chromium을 실행합니다. 앱과 서비스는 루프백 포트를 사용합니다. 검증용 설정·임시 DB·Redis·업로드 디렉터리와 가상 계정을 매번 새로 사용합니다. 개발 Compose, 볼륨 및 `.env`는 사용하지 않습니다.
+
+보호 화면의 로그인 이동, 로그인과 HttpOnly 쿠키, 게시글 작성·조회, 익명 및 비작성자 삭제 거절, 작성자 삭제를 확인합니다. 조회 응답과 PostgreSQL의 작성자·본문·논리 삭제 상태를 대조합니다. 실행 단계와 HTTP 상태·저장 상태를 기록한 `observations.json`과 가상 게시글 제목의 `post-heading.png`는 콘솔에 표시된 시스템 임시 디렉터리에 남습니다. 원본 응답 본문, 쿠키, 비밀번호, 브라우저 추적은 수집하지 않습니다.
+
+검증이나 자원 정리에 실패하면 명령은 오류로 종료합니다. 강제 종료 후 컨테이너가 남았다면 이번 실행에서 생성된 `askverify-<실행 ID>-` 컨테이너를 확인하고 해당 컨테이너만 `docker rm --force --volumes <컨테이너 ID>`로 정리합니다. 기존 H2·Redis 회귀 검사 및 GitHub CI와 별도로 실행합니다.
 
 ## 구조적 품질 검사
 

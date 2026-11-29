@@ -1,5 +1,11 @@
 # 현재 작업 로그
 
+## ASK-28 실행 및 검증 환경 구축
+
+- [ASK-28](https://marcel615.atlassian.net/browse/ASK-28)의 범위와 착수를 사용자에게 확인했다. 작업 브랜치는 `feature/ASK-28-execution-verification`, PR 기준은 `develop`이다.
+- `npm run verify:runtime`으로 로그인 200, 게시글 작성 201 및 화면 조회, 삭제 권한 401·403·204, 삭제 후 조회 404를 확인했다. PostgreSQL에서 비작성자 요청 후 원본이 유지되고 작성자 삭제 후 논리 삭제 상태가 바뀌었다. 403을 임시로 404와 비교한 실행은 종료 코드 1과 자원 정리를 확인했고 기대값 복구 후 통과했다.
+- Backend `check bootJar` 199건, Frontend lint·타입 검사·빌드, 전용 ASK-14 HTTP·Redis 장애 시나리오를 포함한 Frontend 검사 36건이 통과했다. Chromium 실행 검증의 범위는 [검증 안내](../README.md#격리된-실행-검증)에 기록한다.
+
 ## ASK-27 구조적 품질 보장 환경 구축
 
 - 사용자가 범위·착수와 Jira 등록을 승인했다. [ASK-27](https://marcel615.atlassian.net/browse/ASK-27)을 생성하고 진행 중으로 전환했다.
