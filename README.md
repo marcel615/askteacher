@@ -45,6 +45,6 @@ npm run verify:runtime
 
 ## 작업 기록
 
-기능의 완료 조건에 필요한 명세·Backend·Frontend 변경을 같은 Task와 PR에서 처리합니다. 공식 명세는 승인 후 같은 PR에 반영합니다. Jira 작업의 PR에는 해당 [Jira ASK](https://marcel615.atlassian.net/browse/ASK) 이슈 키를 포함합니다. 기획·계약 논의와 날짜별 개발 기록은 [기능 기획](https://marcel615.atlassian.net/wiki/spaces/ASK/pages/753692), [공통 계약 변경](https://marcel615.atlassian.net/wiki/spaces/ASK/pages/983042), [프로젝트 논의](https://marcel615.atlassian.net/wiki/spaces/ASK/pages/8781825)에서 확인합니다.
+기능의 완료 조건에 필요한 명세·Backend·Frontend 변경을 같은 Task와 PR에서 처리합니다. 공식 명세는 승인 후 같은 PR에 반영합니다. Jira 작업의 PR에는 해당 [Jira ASK](https://marcel615.atlassian.net/browse/ASK) 이슈 키를 포함합니다. Task·Epic별 설계 결정과 계약 변경 협의는 [기획 및 설계](https://marcel615.atlassian.net/wiki/spaces/ASK/pages/753692), 날짜별 개발 기록은 [프로젝트 논의](https://marcel615.atlassian.net/wiki/spaces/ASK/pages/8781825)에서 확인합니다.
 
 Hansam은 [프로젝트 설정](hansam.yaml)과 [현재 작업 기록](docs/current-task.md)을 사용합니다. 작업 브랜치의 기준과 PR 대상은 `develop`입니다.
