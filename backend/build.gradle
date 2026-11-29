@@ -50,6 +50,14 @@ checkstyle {
 	sourceSets = [project.sourceSets.main]
 }
 
+def verificationJar = tasks.named('bootJar').flatMap { it.archiveFile }
+tasks.register('verificationBootJarPath') {
+	inputs.file(verificationJar)
+	doLast {
+		println "ASKVERIFY_JAR=${verificationJar.get().asFile.absolutePath}"
+	}
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
 	finalizedBy tasks.named('jacocoTestReport')

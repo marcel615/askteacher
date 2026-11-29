@@ -1,5 +1,12 @@
 # 현재 작업
 
+## ASK-28 실행 및 검증 환경 구축
+
+- 사용자 직접 승인을 확인한 [ASK-28](https://marcel615.atlassian.net/browse/ASK-28)의 범위는 격리된 실행·증거 수집과 기존 회귀 검사다. 공식 계약·제품 기본 동작·CI 정책을 유지한다.
+- 기준은 `develop`의 `e119106668acdc2b69308276ce3638ac1d9db9a4`와 동일 SHA의 [요구사항·API·인증·ERD·UI 명세](https://github.com/marcel615/askteacher/tree/e119106668acdc2b69308276ce3638ac1d9db9a4/specs)다.
+- Backend는 현재 Gradle Boot JAR를 격리 PostgreSQL·Redis에서 실행한다. Frontend는 Vite와 Chromium에서 보호 경로·로그인·게시글 작성·조회·삭제를 검사한다. 실제 API 상태와 PostgreSQL의 변경 전후를 대조하고 가상 게시글 화면과 선별 로그만 보관한다.
+- 기존 H2·Redis 기반 Backend 검사와 선택 HTTP 연동 검사를 재사용한다. 새 실행 검증은 `frontend/`에서 `npm run verify:runtime`으로 독립 실행한다.
+
 ## ASK-27 구조적 품질 보장 환경 구축
 
 - [ASK-27](https://marcel615.atlassian.net/browse/ASK-27) 범위와 착수는 사용자 직접 승인을 확인했다. 완료 조건은 Jira에 기록한다.
