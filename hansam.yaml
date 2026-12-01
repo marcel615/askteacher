@@ -18,5 +18,5 @@ jira:
 confluence:
   site_url: https://marcel615.atlassian.net/wiki
   space_key: ASK
-  planning_parent_page_id: '753692'
-  discussion_parent_page_id: '8781825'
+  project_records_parent_page_id: '8781825'
+  task_refinement_parent_page_id: '753692'
